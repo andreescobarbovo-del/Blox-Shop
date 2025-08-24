@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Minha Loja • Demo em um arquivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121832;
+      --soft: #1b2245;
+      --accent: #7c5cff;
+      --accent-2: #23c4a9;
+      --text: #e7e8ee;
+      --muted: #a6abc9;
+      --danger: #ff5c7a;
+      --ok: #23c4a9;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1000px 600px at 20% -10%, #1e2656 0%, rgba(30,38,86,0) 60%),
+                  radial-gradient(1000px 800px at 120% 10%, #261a5a 0%, rgba(38,26,90,0) 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a { color: inherit; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(11,16,32,0.85), rgba(11,16,32,0.6));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: conic-gradient(from 210deg, var(--accent), var(--accent-2));
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), var(--shadow);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .chip {
+      background: var(--soft); border: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 12px; border-radius: 999px; color: var(--muted); font-size: 13px;
+    }
+    .btn { cursor: pointer; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 600; }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #9d84ff); color: white; }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.08); }
+    .btn.icon { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Cards & layout */
+    .grid { display: grid; gap: 18px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 900px) { .grid.cols-3 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 640px) { .grid.cols-3 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card.pad { padding: 18px; }
+
+    /* Auth */
+    .auth-wrap { min-height: calc(100vh - 66px); display: grid; place-items: center; padding: 40px 18px; }
+    .auth { max-width: 520px; width: 100%; }
+    .auth h1 { margin: 0 0 6px; font-size: 28px; }
+    .auth p { margin: 0 0 18px; color: var(--muted); }
+    .field { display: grid; gap: 8px; margin-bottom: 12px; }
+    .field label { font-size: 14px; color: var(--muted); }
+    .input {
+      width: 100%; padding: 12px 14px; background: var(--soft); color: var(--text);
+      border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
+      outline: none; transition: border .2s, box-shadow .2s;
+    }
+    .input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(124,92,255,.15); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .alert { margin-top: 10px; font-size: 14px; }
+    .alert.ok { color: var(--ok); }
+    .alert.err { color: var(--danger); }
+
+    /* Shop */
+    .hero { display: grid; gap: 14px; padding: 26px; border-radius: var(--radius);
+      background: radial-gradient(800px 400px at 0% 0%, rgba(124,92,255,.15) 0%, rgba(124,92,255,0) 60%),
+                  radial-gradient(600px 300px at 100% 0%, rgba(35,196,169,.15) 0%, rgba(35,196,169,0) 60%),
+                  var(--card);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+    .hero h2 { margin: 0; font-size: 26px; }
+    .hero p { margin: 0; color: var(--muted); }
+
+    .product { display: grid; gap: 12px; }
+    .thumb { aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; background: #0e1430; position: relative; }
+    .thumb .img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15) contrast(1.05); }
+    .price { font-weight: 700; font-size: 18px; }
+    .product .footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* Cart side panel */
+    .cart-btn { position: relative; }
+    .badge { position: absolute; top: -6px; right: -6px; background: var(--danger); color: #fff; font-size: 11px; border-radius: 999px; padding: 2px 6px; min-width: 20px; text-align: center; }
+    .drawer {
+      position: fixed; inset: 0 0 0 auto; width: 380px; max-width: 100%; transform: translateX(110%);
+      background: var(--card); border-left: 1px solid rgba(255,255,255,.06); box-shadow: var(--shadow);
+      transition: transform .25s ease; z-index: 60; display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .drawer .content { padding: 16px; overflow: auto; flex: 1; display: grid; gap: 12px; }
+    .drawer .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; }
+    .drawer .item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+    .qty { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); border-radius: 10px; padding: 4px; }
+    .qty button { border: 0; background: transparent; color: var(--text); font-size: 18px; padding: 4px 8px; cursor: pointer; }
+    .drawer .footer { border-top: 1px solid rgba(255,255,255,.06); padding: 16px; display: grid; gap: 10px; }
+
+    .empty { text-align: center; color: var(--muted); padding: 24px; }
+
+    /* Footer */
+    footer { text-align: center; color: var(--muted); padding: 28px 18px 60px; }
+
+    /* Utility */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand"><div class="logo"></div> Blox Shop</div>
+      <div class="nav-actions">
+        <span id="sessionChip" class="chip hidden"></span>
+        <button id="cartOpenBtn" class="btn ghost cart-btn hidden" title="Abrir carrinho">🛒 Carrinho <span id="cartCount" class="badge hidden">0</span></button>
+        <button id="logoutBtn" class="btn ghost hidden">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área de autenticação -->
+  <main id="authView" class="auth-wrap">
+    <section class="auth card pad">
+      <h1>Entrar ou criar conta</h1>
+      <p class="muted">Digite seu e-mail e uma senha. Se for sua primeira vez, essa senha ficará registrada para esse e-mail.</p>
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" class="input" type="email" placeholder="voce@exemplo.com" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" class="input" type="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <div class="auth-actions">
+        <button id="loginBtn" class="btn primary">Entrar</button>
+        <button id="createBtn" class="btn ghost">Criar conta</button>
+      </div>
+      <div id="authAlert" class="alert"></div>
+      <p class="muted" style="margin-top:14px">⚠️ Demo local: os dados ficam no seu navegador (localStorage). Não use senha real.</p>
+    </section>
+  </main>
+
+  <!-- Área da loja -->
+  <main id="shopView" class="container hidden">
+    <section class="hero">
+      <h2>Bem-vindo(a) 👋</h2>
+      <p>Ofertas selecionadas com carinho. Adicione ao carrinho e finalize quando quiser.</p>
+    </section>
+
+    <section style="margin-top: 18px;" class="grid cols-3" id="productGrid"></section>
+
+    <footer>Feito em um único arquivo • <span id="year"></span></footer>
+  </main>
+
+  <!-- Carrinho (drawer) -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <header>
+      <strong>Seu carrinho</strong>
+      <button id="cartCloseBtn" class="btn ghost">Fechar</button>
+    </header>
+    <div class="content" id="cartList"></div>
+    <div class="footer">
+      <div class="row">
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+      <button id="checkoutBtn" class="btn primary">Finalizar compra</button>
+      <button id="clearCartBtn" class="btn ghost">Limpar carrinho</button>
+    </div>
+  </aside>
+
+  <script>
+    // ============================
+    // Helpers e "banco" local
+    // ============================
+    const LS_USERS = 'shop.users.v1';
+    const LS_SESSION = 'shop.session.v1';
+    const LS_CART_PREFIX = 'shop.cart.v1.'; // + email
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    const formatBRL = (n) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(n);
+
+    function loadUsers() { try { return JSON.parse(localStorage.getItem(LS_USERS)) || {}; } catch { return {}; } }
+    function saveUsers(users) { localStorage.setItem(LS_USERS, JSON.stringify(users)); }
+    function getSession() { return JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); }
+    function setSession(email) { localStorage.setItem(LS_SESSION, JSON.stringify({ email, ts: Date.now() })); }
+    function clearSession() { localStorage.removeItem(LS_SESSION); }
+
+    function cartKey(email) { return LS_CART_PREFIX + email.toLowerCase(); }
+    function loadCart(email) { try { return JSON.parse(localStorage.getItem(cartKey(email))) || []; } catch { return []; } }
+    function saveCart(email, items) { localStorage.setItem(cartKey(email), JSON.stringify(items)); syncCartBadge(); }
+
+    // "Hash" simples (base64) — apenas para demo. NÃO usar em produção.
+    function weakHash(str) { try { return btoa(unescape(encodeURIComponent(str))); } catch { return str; } }
+
+    // ============================
+    // Produtos de exemplo
+    // ============================
+    const PRODUCTS = [
+      { id: 'p1', name: 'La Vacca Saturno Saturita', price: 22.0, img: 'https://assets.bloxbrasil.com.br/offers/01JZGQYGHZG4W40G48NBQV5NRT-offers.webp' },
+      { id: 'p2', name: 'Los Combinasionas', price: 120.0, img: 'https://assets.bloxbrasil.com.br/offers/01K1RHBZW0B3K2WZ00AJ7ATAJ7-offers.webp' },
+      { id: 'p7', name: 'Las Vaquitas', price: 40.0, img: 'https://assets.bloxbrasil.com.br/offers/01K1429QJH7VDPCTS02XKC735B-offers.webp' },
+      { id: 'p3', name: 'Chicleteira Bicicletera', price: 90.0, img: 'https://assets.bloxbrasil.com.br/offers/01K1H35N6A5HEE7VRQQW3DWN3M-offers.webp' },
+      { id: 'p4', name: 'Los Tralaleritos', price: 35.0, img: 'https://assets.bloxbrasil.com.br/offers/01JZGR10N894JN53A9AWD9MDJB-offers.webp' },
+      { id: 'p5', name: 'La Grade Combinassion', price: 135.0, img: 'https://assets.bloxbrasil.com.br/offers/01JZGS1WYMMHN2RF9F5ZZYQEGP-offers.webp' },
+      { id: 'p6', name: 'Chimpanzini Spiderini', price: 30.0, img: 'https://assets.bloxbrasil.com.br/offers/01K0871EQQ2DY39ZJHT8KJNETF-offers.webp' },
+    ];
+
+    // ============================
+    // Autenticação
+    // ============================
+    const auth = {
+      login(email, password) {
+        email = email.trim().toLowerCase();
+        if (!email || !password) throw new Error('Preencha e-mail e senha.');
+        const users = loadUsers();
+        const user = users[email];
+        const ph = weakHash(password);
+        if (!user) {
+          throw new Error('Conta não encontrada. Clique em "Criar conta" para registrar.');
+        }
+        if (user.pass !== ph) {
+          throw new Error('Senha incorreta.');
+        }
+        setSession(email);
+      },
+      create(email, password) {
+        email = email.trim().toLowerCase();
+        if (!email || !password) throw new Error('Preencha e-mail e senha.');
+        const users = loadUsers();
+        if (users[email]) throw new Error('Este e-mail já está cadastrado. Use Entrar.');
+        users[email] = { pass: weakHash(password), createdAt: Date.now() };
+        saveUsers(users);
+        setSession(email);
+      },
+      ensureFirstTimePassword(email, password) {
+        // Implementa o comportamento: na primeira vez que digitar a senha, ela fica registrada para sempre.
+        email = email.trim().toLowerCase();
+        if (!email || !password) throw new Error('Preencha e-mail e senha.');
+        const users = loadUsers();
+        const existing = users[email];
+        const ph = weakHash(password);
+        if (!existing) {
+          users[email] = { pass: ph, createdAt: Date.now() };
+          saveUsers(users);
+          setSession(email);
+          return { created: true };
+        }
+        // Se já existe, apenas valida
+        if (existing.pass !== ph) throw new Error('Senha incorreta para este e-mail.');
+        setSession(email);
+        return { created: false };
+      }
+    };
+
+    // ============================
+    // UI: Autenticação
+    // ============================
+    const authView = $('#authView');
+    const shopView = $('#shopView');
+    const authAlert = $('#authAlert');
+    const emailInput = $('#email');
+    const passInput = $('#password');
+
+    $('#loginBtn').addEventListener('click', () => {
+      try {
+        auth.login(emailInput.value, passInput.value);
+        authAlert.textContent = '';
+        onSignedIn();
+      } catch (e) {
+        authAlert.textContent = e.message; authAlert.className = 'alert err';
+      }
+    });
+
+    $('#createBtn').addEventListener('click', () => {
+      try {
+        const res = auth.ensureFirstTimePassword(emailInput.value, passInput.value);
+        authAlert.textContent = res.created ? 'Conta criada com sucesso! Você já está logado(a).'
+                                            : 'Login efetuado com sucesso!';
+        authAlert.className = 'alert ok';
+        onSignedIn();
+      } catch (e) {
+        authAlert.textContent = e.message; authAlert.className = 'alert err';
+      }
+    });
+
+    // ============================
+    // UI: Loja & Carrinho
+    // ============================
+    const productGrid = $('#productGrid');
+    const cartOpenBtn = $('#cartOpenBtn');
+    const cartCloseBtn = $('#cartCloseBtn');
+    const cartDrawer = $('#cartDrawer');
+    const cartList = $('#cartList');
+    const cartTotalEl = $('#cartTotal');
+    const cartCountEl = $('#cartCount');
+    const checkoutBtn = $('#checkoutBtn');
+    const clearCartBtn = $('#clearCartBtn');
+    const sessionChip = $('#sessionChip');
+    const logoutBtn = $('#logoutBtn');
+
+    function renderProducts() {
+      productGrid.innerHTML = PRODUCTS.map(p => `
+        <article class="product card pad">
+          <div class="thumb"><img class="img" src="${p.img}" alt="${p.name}" loading="lazy"></div>
+          <h3 style="margin:0">${p.name}</h3>
+          <div class="footer">
+            <span class="price">${formatBRL(p.price)}</span>
+            <button class="btn primary" data-add="${p.id}">Adicionar</button>
+          </div>
+        </article>
+      `).join('');
+
+      // Delegação de eventos para botões "Adicionar"
+      productGrid.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('[data-add]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-add');
+        const p = PRODUCTS.find(x => x.id === id);
+        if (p) addToCart(p);
+      });
+    }
+
+    function getCurrentEmail() { const s = getSession(); return s?.email || null; }
+
+    function addToCart(product, qty = 1) {
+      const email = getCurrentEmail();
+      if (!email) return;
+      const items = loadCart(email);
+      const found = items.find(i => i.id === product.id);
+      if (found) { found.qty += qty; }
+      else { items.push({ id: product.id, name: product.name, price: product.price, img: product.img, qty }); }
+      saveCart(email, items);
+      syncCartUI();
+      cartDrawer.classList.add('open');
+    }
+
+    function changeQty(id, delta) {
+      const email = getCurrentEmail(); if (!email) return;
+      const items = loadCart(email).map(i => ({...i}));
+      const it = items.find(i => i.id === id);
+      if (!it) return;
+      it.qty += delta;
+      if (it.qty <= 0) {
+        const idx = items.findIndex(i => i.id === id);
+        items.splice(idx, 1);
+      }
+      saveCart(email, items);
+      syncCartUI();
+    }
+
+    function syncCartUI() {
+      const email = getCurrentEmail(); if (!email) return;
+      const items = loadCart(email);
+      if (!items.length) {
+        cartList.innerHTML = `<div class="empty">Seu carrinho está vazio.</div>`;
+        cartTotalEl.textContent = formatBRL(0);
+      } else {
+        cartList.innerHTML = items.map(i => `
+          <div class="item">
+            <img src="${i.img}" alt="${i.name}">
+            <div>
+              <div style="font-weight:600;">${i.name}</div>
+              <div class="muted">${formatBRL(i.price)} cada</div>
+            </div>
+            <div style="text-align:right">
+              <div class="qty">
+                <button data-dec="${i.id}">−</button>
+                <span>${i.qty}</span>
+                <button data-inc="${i.id}">+</button>
+              </div>
+              <div style="margin-top:8px;font-weight:600;">${formatBRL(i.price * i.qty)}</div>
+            </div>
+          </div>
+        `).join('');
+        const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+        cartTotalEl.textContent = formatBRL(total);
+      }
+      syncCartBadge();
+    }
+
+    function syncCartBadge() {
+      const email = getCurrentEmail(); if (!email) return;
+      const count = loadCart(email).reduce((s, i) => s + i.qty, 0);
+      cartCountEl.textContent = count;
+      cartCountEl.classList.toggle('hidden', count === 0);
+    }
+
+    // Eventos do drawer
+    cartOpenBtn.addEventListener('click', () => cartDrawer.classList.add('open'));
+    cartCloseBtn.addEventListener('click', () => cartDrawer.classList.remove('open'));
+
+    cartList.addEventListener('click', (ev) => {
+      const inc = ev.target.closest('[data-inc]');
+      const dec = ev.target.closest('[data-dec]');
+      if (inc) changeQty(inc.getAttribute('data-inc'), +1);
+      if (dec) changeQty(dec.getAttribute('data-dec'), -1);
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+      const email = getCurrentEmail(); if (!email) return;
+      const items = loadCart(email);
+      if (!items.length) return alert('Seu carrinho está vazio.');
+      const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+      alert(`Obrigado pela compra!\n\nResumo: ${items.length} item(ns)\nTotal: ${formatBRL(total)}\n\n*Simulação local*`);
+      saveCart(email, []);
+      syncCartUI();
+    });
+
+    clearCartBtn.addEventListener('click', () => {
+      const email = getCurrentEmail(); if (!email) return;
+      if (confirm('Limpar todos os itens do carrinho?')) {
+        saveCart(email, []);
+        syncCartUI();
+      }
+    });
+
+    // Sessão
+    logoutBtn.addEventListener('click', () => {
+      clearSession();
+      toggleViews(false);
+      emailInput.focus();
+    });
+
+    function toggleViews(signedIn) {
+      authView.classList.toggle('hidden', signedIn);
+      shopView.classList.toggle('hidden', !signedIn);
+      cartOpenBtn.classList.toggle('hidden', !signedIn);
+      logoutBtn.classList.toggle('hidden', !signedIn);
+      sessionChip.classList.toggle('hidden', !signedIn);
+      if (signedIn) {
+        const email = getCurrentEmail();
+        sessionChip.textContent = `Conectado: ${email}`;
+      }
+    }
+
+    function onSignedIn() {
+      toggleViews(true);
+      renderProducts();
+      syncCartUI();
+    }
+
+    // Boot
+    (function init() {
+      $('#year').textContent = new Date().getFullYear();
+      const s = getSession();
+      if (s?.email) { onSignedIn(); }
+      else { toggleViews(false); }
+
+      // Dica: permitir Enter enviar
+      [emailInput, passInput].forEach(el => el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') $('#createBtn').click();
+      }));
+    })();
+  </script>
+</body>
+</html>
